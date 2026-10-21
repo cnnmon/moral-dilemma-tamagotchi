@@ -10,6 +10,10 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+const DILEMMA_TIMEOUT_MS = 30_000;
+
+export const maxDuration = 30;
+
 type ProcessedResponse = {
   ok: true;
   override?: boolean;
@@ -67,9 +71,10 @@ export async function POST(request: NextRequest) {
 
     // Process response with timeout
     let parsedResponse: ProcessedResponse;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     try {
       const timeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error("operation timed out")), 5000);
+        timeoutId = setTimeout(() => reject(new Error("operation timed out")), DILEMMA_TIMEOUT_MS);
       });
       
       const processingPromise = (async () => {
@@ -88,6 +93,8 @@ export async function POST(request: NextRequest) {
         ok: false,
         outcome: "my brain short-circuited. can you try again?",
       };
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     // Handle evolution if dilemma is resolved
