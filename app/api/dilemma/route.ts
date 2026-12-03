@@ -36,7 +36,7 @@ async function processDilemmaResponse(pet: Pet, dilemma: ActiveDilemma): Promise
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-5-mini',
+      model: 'gpt-6-luna',
       messages,
       reasoning_effort: "low",
       response_format: { type: 'json_object' },

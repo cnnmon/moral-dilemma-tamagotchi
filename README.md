@@ -2,7 +2,7 @@
 
 principal is a tamagotchi with moral dilemmas. like a tamagotchi, you can feed, play, and heal. now you can also talk! dilemmas are presented and the user must choose between their options and rationalize why. based on your responses, your pet learns, grows, and evolves.
 
-uses typescript, next.js, tailwind, convex (db), clerk (auth), gpt-4o-mini.
+uses typescript, next.js, tailwind, convex (db), clerk (auth), gpt-6-luna.
 
 collected over 30,000 moral dilemma responses. filtered and released as dataset [`cnnmon/moral-dilemma-responses`](https://huggingface.co/datasets/cnnmon/moral-dilemma-responses).
 

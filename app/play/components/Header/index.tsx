@@ -23,8 +23,10 @@ export default function Header() {
   }
 
   const timeFrame = getEvolutionTimeFrame(pet.age);
-  const remaining = Math.max(0, timeFrame - pet.dilemmas.length);
-  const progress = Math.min(pet.dilemmas.length / timeFrame, 1);
+  // match evolve logic: only resolved dilemmas count toward the next form
+  const resolvedCount = pet.dilemmas.filter((d) => d.completed || d.stats).length;
+  const remaining = Math.max(0, timeFrame - resolvedCount);
+  const progress = Math.min(resolvedCount / timeFrame, 1);
 
   return (
     <div className="text-lg leading-tight">
@@ -64,7 +66,7 @@ export default function Header() {
                   {isNext && (
                     <div className="p-3 flex flex-col gap-2 opacity-60">
                       <p className="text-center leading-4">
-                        {remaining + 1} dilemma{(remaining + 1) === 1 ? "" : "s"} needed
+                        {remaining} dilemma{remaining === 1 ? "" : "s"} needed
                       </p>
                       <div className="w-full border-2 border-black h-3 bg-white">
                         <div
